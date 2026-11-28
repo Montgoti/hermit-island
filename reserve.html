@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Hermit Island 2027 Reservation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fdf8ef; color: #1f2d1f; font-family: Arial, Helvetica, sans-serif; line-height: 1.4; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-family: Georgia, serif; font-size: 1.5rem; color: #2d4a2d; text-align: center; margin: 12px 0; }
+  h2 { font-size: 1.05rem; color: #2d4a2d; margin: 22px 0 8px; border-bottom: 2px solid #6b8f4e; padding-bottom: 3px; }
+  .instr { color: #1f5fbf; font-style: italic; margin: 8px 0; font-size: .95rem; }
+  label { display: block; font-weight: bold; margin-top: 10px; font-size: .95rem; }
+  input, select { width: 100%; font-size: 16px; padding: 10px; border: 1px solid #9aa89a; border-radius: 6px; background: #fff; margin-top: 3px; font-family: inherit; }
+  .bad { border: 2px solid #c0392b; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .choice label { border: 2px solid #9aa89a; border-radius: 8px; padding: 12px 8px; text-align: center; margin: 0; background: #fff; cursor: pointer; }
+  .choice input { width: auto; margin: 0 6px 0 0; }
+  .choice label.on { border-color: #2d4a2d; background: #e6efdd; }
+  .choice.bad { outline: 2px solid #c0392b; border: 0; border-radius: 8px; }
+  button { width: 100%; font-size: 1.1rem; font-weight: bold; padding: 14px; border-radius: 8px; border: 0; background: #2d4a2d; color: #fff; margin-top: 14px; cursor: pointer; }
+  button.secondary { background: none; color: #555; font-size: .9rem; font-weight: normal; text-decoration: underline; }
+  .msg { color: #c0392b; font-weight: bold; margin-top: 8px; }
+  .previewbox { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+
+  /* The logo and the letter: this is all that prints */
+  .logo { border: 3px double #2d4a2d; border-radius: 10px; padding: 6px 8px; text-align: center; color: #2d4a2d; }
+  .logo svg { display: block; margin: 0 auto 2px; width: 90px; height: 34px; }
+  .logo .names { font-family: Georgia, serif; font-weight: bold; font-size: 1.02rem; }
+  .logo .sub { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+  #letter { font-size: 14px; color: #000; overflow-wrap: anywhere; }
+  #letter h3 { font-family: Georgia, serif; font-size: 20px; margin-top: 10px; }
+  #letter h4 { font-size: 14px; border-bottom: 1px solid #000; margin: 12px 0 5px; padding-bottom: 2px; }
+  #letter p { margin-top: 5px; }
+  #letter ol { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 16px; list-style: none; }
+  #letter li { padding: 2px 0; }
+
+  @page { size: letter; margin: 0.5in; }
+  @media print {
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .noprint { display: none !important; }
+    .previewbox { border: 0; box-shadow: none; padding: 0; }
+    #letter { font-size: 10.5pt; line-height: 1.3; }
+    #letter h3 { margin-top: 6px; }
+    #letter h4 { margin: 8px 0 3px; }
+    #letter p { margin-top: 3px; }
+    #letter li { padding: 0; }
+    #letter h3 { font-size: 16pt; }
+    #letter h4 { font-size: 11pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="noprint">
+  <h1>Hermit Island 2027 Reservation</h1>
+  <p class="instr">Instructions: Fill in the boxes, tap <b>Print my letter</b>, then mail it. Nothing in blue italics prints. Complete one form per site. Each site must be registered to a different adult age 21+ who will camp on that site.</p>
+  <p class="instr">Instructions: Mail by <b>the second week of December</b> for the best chance. Each household mails its own letter and check.</p>
+  <p class="instr">Instructions: If this opened inside an email or social media app and printing does not work, open the link in Safari or Chrome.</p>
+</div>
+
+<form id="f" class="noprint" autocomplete="on" novalidate>
+  <h2>Renter Contact Information</h2>
+  <label>Full name (age 21+)<input name="name" autocomplete="name" maxlength="60" required></label>
+  <label>Street address<input name="street" autocomplete="street-address" maxlength="80" required></label>
+  <label>City, state and ZIP<input name="city" maxlength="70" required></label>
+  <div class="two">
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="60" required></label>
+  </div>
+
+  <h2>Stay and Camping Equipment</h2>
+  <p class="instr">Instructions: Dates are limited to Friday July 23 through Sunday August 1, 2027.</p>
+  <div class="two">
+    <label>Arrival date<select name="arrive" required></select></label>
+    <label>Departure date<select name="depart" required></select></label>
+  </div>
+  <p class="instr" id="nights" aria-live="polite"></p>
+
+  <p class="instr">Instructions: The normal limit is 2 adults age 21+ per site. A 3rd adult is allowed for $13 extra per night.</p>
+  <div class="two">
+    <label>Adults age 21+<select name="adults" required><option value="">Choose</option><option>1</option><option>2</option><option>3</option></select></label>
+    <label>Children under 21<select name="kids" required><option value="">Choose</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <label id="agesWrap">Ages of all children under 21<input name="ages" maxlength="50" placeholder="e.g. 8, 12, 17"></label>
+
+  <label>Equipment type<select name="equip" required><option value="">Choose</option><option>Tent</option><option>Pop-up camper</option><option>Van</option><option>Travel trailer</option><option>Other</option></select></label>
+  <p class="instr" id="sizeHelp">Instructions: Give the size. For a pop-up, give the length when open. For a van, give the type, length and height.</p>
+  <label>Equipment size and details<input name="size" maxlength="80" required></label>
+
+  <h2>Campsite Preferences</h2>
+  <p class="instr">Instructions: List site numbers and names in order of preference, for example 5 Boxhaul or 10 Joe's Head. At least one is required.</p>
+  <div class="two">
+    <label>1st choice<input name="s1" maxlength="30" required></label>
+    <label>2nd choice<input name="s2" maxlength="30"></label>
+    <label>3rd choice<input name="s3" maxlength="30"></label>
+    <label>4th choice<input name="s4" maxlength="30"></label>
+    <label>5th choice<input name="s5" maxlength="30"></label>
+    <label>6th choice<input name="s6" maxlength="30"></label>
+  </div>
+
+  <p class="instr">Instructions: Our group hopes to be together on the Boxhaul loop. Choose whether to add this line to your letter: &ldquo;Any site on Boxhaul is also a preference.&rdquo;</p>
+  <div class="choice" id="box">
+    <label><input type="radio" name="boxhaul" value="add">Add this line</label>
+    <label><input type="radio" name="boxhaul" value="no">Do not add</label>
+  </div>
+</form>
+
+<h2 class="noprint">Your letter</h2>
+<p class="instr noprint">Instructions: This is what will print. Check it before printing.</p>
+<div class="previewbox">
+  <div id="letter">
+    <div class="logo">
+      <svg viewBox="0 0 90 34" aria-hidden="true" fill="none" stroke="#2d4a2d" stroke-width="2" stroke-linejoin="round">
+        <path d="M24 30 L45 4 L66 30 Z"/><path d="M45 15 L37 30 M45 15 L53 30"/>
+        <path d="M12 8 L4 24 H20 Z M12 24 V30"/><path d="M78 8 L70 24 H86 Z M78 24 V30"/><path d="M2 31 H88"/>
+      </svg>
+      <div class="names">Montgomery &bull; Smith &bull; Tornabene &bull; Latter</div>
+      <div class="sub">Family group request &bull; Hermit Island 2027 &bull; Please place us together</div>
+    </div>
+
+    <h3>Hermit Island Campground</h3>
+    <p><b>Mail-in Campsite Reservation Request</b></p>
+    <p>Hello Hermit Island! Thank you for all the wonderful years at Hermit! We will be coming to Hermit again in 2027 and although each of us are mailing separately, we ask if you could please help keep our sites together, or near each other&rsquo;s. Thanks so much!</p>
+
+    <h4>Renter Contact Information</h4>
+    <p>Full name (age 21+): <span data-out="name"></span></p>
+    <p>Street address: <span data-out="street"></span></p>
+    <p>City, state and ZIP: <span data-out="city"></span></p>
+    <p>Phone: <span data-out="phone"></span> &nbsp;&nbsp; Email: <span data-out="email"></span></p>
+
+    <h4>Stay and Camping Equipment</h4>
+    <p>Arrival date: <span data-out="arrive"></span> &nbsp;&nbsp; Departure date: <span data-out="depart"></span></p>
+    <p>Adults age 21+: <span data-out="adults"></span> &nbsp;&nbsp; Number of children under 21: <span data-out="kids"></span></p>
+    <p>Ages of all children under 21: <span data-out="ages"></span></p>
+    <p>Equipment type and size: <span data-out="equipment"></span></p>
+
+    <h4>Campsite Preferences (in order)</h4>
+    <ol>
+      <li>1. <span data-out="s1"></span></li><li>2. <span data-out="s2"></span></li><li>3. <span data-out="s3"></span></li>
+      <li>4. <span data-out="s4"></span></li><li>5. <span data-out="s5"></span></li><li>6. <span data-out="s6"></span></li>
+    </ol>
+    <p id="boxLine" hidden><b>Any site on Boxhaul is also a preference.</b></p>
+    <p>If our preferred sites are not available, please &ldquo;do your best&rdquo; to choose a site based on our equipment, dates and interest to stay close to the other Montgomery, Smith, Tornabene and Latter families who have sent in these same reservation forms. Thank you!</p>
+    <p id="deposit" hidden><b>Enclosed: check for the $125 site deposit.</b></p>
+    <p>Thank you for handling our reservation! We look forward to another great family vacation at Hermit!</p>
+  </div>
+</div>
+
+<div class="noprint">
+  <p class="instr">Instructions: <b>Before sealing the envelope:</b></p>
+  <p class="instr">1. For stays of 7 nights or more, enclose a <b>$125 deposit check</b> for your site.<br>
+  2. Mail to: <b>Hermit Island Campground, 42 Front St., Bath, ME 04530</b><br>
+  3. No printer? In the print screen, save as a PDF and print it elsewhere.</p>
+  <div class="msg" id="msg" role="alert"></div>
+  <button type="button" id="print">Print my letter</button>
+  <button type="button" class="secondary" id="clear">Clear the form (to start another site)</button>
+</div>
+
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), KEY = 'hermit2027';
+  var el = function (n) { return f.elements[n]; };
+  var days = [];
+  for (var i = 0; i < 10; i++) {
+    var d = new Date(2027, 6, 23 + i);
+    days.push(d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', 2027');
+  }
+  function fill(sel, from, to) {
+    sel.add(new Option('Choose', ''));
+    for (var i = from; i <= to; i++) sel.add(new Option(days[i], String(i)));
+  }
+  fill(el('arrive'), 0, 8);
+  fill(el('depart'), 1, 9);
+
+  function update() {
+    var a = el('arrive').value, b = el('depart').value;
+    Array.prototype.forEach.call(el('depart').options, function (o) {
+      o.disabled = o.value !== '' && a !== '' && +o.value <= +a;
+    });
+    if (a !== '' && b !== '' && +b <= +a) { el('depart').value = b = ''; }
+    var n = (a !== '' && b !== '') ? b - a : 0;
+    var note = document.getElementById('nights');
+    note.textContent = !n ? '' : n >= 7 ? 'Instructions: ' + n + ' nights. Enclose a $125 deposit check.'
+      : 'Instructions: STOP. ' + n + (n === 1 ? ' night' : ' nights') + ' is under a week. The campground does not take these until March 2, so do not mail this in December. Call (207) 443-2101 with questions.';
+    document.getElementById('deposit').hidden = n < 7;
+
+    var noKids = el('kids').value === '0';
+    document.getElementById('agesWrap').hidden = noKids;
+
+    var v = {};
+    ['name','street','city','phone','email','s1','s2','s3','s4','s5','s6','kids'].forEach(function (k) { v[k] = el(k).value.trim(); });
+    v.arrive = a === '' ? '' : days[+a];
+    v.depart = b === '' ? '' : days[+b];
+    v.adults = el('adults').value + (el('adults').value === '3' ? ' (3rd adult at $13 extra per night)' : '');
+    v.ages = noKids ? 'None' : el('ages').value.trim();
+    v.equipment = [el('equip').value, el('size').value.trim()].filter(Boolean).join(', ');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-out]'), function (s) { s.textContent = v[s.getAttribute('data-out')] || ''; });
+
+    var box = f.querySelector('input[name=boxhaul]:checked');
+    document.getElementById('boxLine').hidden = !(box && box.value === 'add');
+    Array.prototype.forEach.call(f.querySelectorAll('.choice label'), function (l) { l.classList.toggle('on', l.firstChild.checked); });
+    save();
+  }
+
+  var names = ['name','street','city','phone','email','arrive','depart','adults','kids','ages','equip','size','s1','s2','s3','s4','s5','s6','boxhaul'];
+  function save() {
+    try {
+      var data = {};
+      names.forEach(function (k) { data[k] = el(k).value; });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    names.forEach(function (k) { if (saved[k]) el(k).value = saved[k]; });
+  } catch (e) {}
+
+  f.addEventListener('input', function (e) { e.target.classList.remove('bad'); document.getElementById('box').classList.remove('bad'); document.getElementById('msg').textContent = ''; update(); });
+  f.addEventListener('change', update);
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  window.addEventListener('beforeprint', update);
+
+  document.getElementById('print').addEventListener('click', function () {
+    update();
+    var missing = [];
+    Array.prototype.forEach.call(f.querySelectorAll('input, select'), function (i) {
+      if (i.type === 'radio') return;
+      var need = i.required || (i.name === 'ages' && +el('kids').value > 0);
+      var bad = need && !i.value.trim();
+      i.classList.toggle('bad', bad);
+      if (bad) missing.push(i);
+    });
+    var noBox = !el('boxhaul').value;
+    document.getElementById('box').classList.toggle('bad', noBox);
+    if (missing.length || noBox) {
+      document.getElementById('msg').textContent = 'Please complete the items outlined in red, including the Boxhaul choice.';
+      (missing[0] || document.getElementById('box')).scrollIntoView({ block: 'center' });
+      return;
+    }
+    window.print();
+  });
+
+  document.getElementById('clear').addEventListener('click', function () {
+    if (!confirm('Clear everything you typed?')) return;
+    f.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
