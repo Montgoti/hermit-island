@@ -14,6 +14,8 @@
   .instr { color: #1f5fbf; font-style: italic; margin: 8px 0; font-size: .95rem; }
   label { display: block; font-weight: bold; margin-top: 10px; font-size: .95rem; }
   input, select { width: 100%; font-size: 16px; padding: 10px; border: 1px solid #9aa89a; border-radius: 6px; background: #fff; margin-top: 3px; font-family: inherit; }
+  .check { display: flex; align-items: center; gap: 8px; align-self: end; border: 1px solid #9aa89a; border-radius: 6px; background: #fff; padding: 10px; min-height: 44px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 0; padding: 0; }
   .bad { border: 2px solid #c0392b; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
   .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
@@ -89,7 +91,10 @@
   </div>
   <label id="agesWrap">Ages of all children under 21<input name="ages" maxlength="50" placeholder="e.g. 8, 12, 17"></label>
 
-  <label>Equipment type<select name="equip" required><option value="">Choose</option><option>Tent</option><option>Pop-up camper</option><option>Van</option><option>Travel trailer</option><option>Other</option></select></label>
+  <div class="two">
+    <label>Equipment type<select name="equip" required><option value="">Choose</option><option>Tent</option><option>Pop-up camper</option><option>Van</option><option>Travel trailer</option><option>Other</option></select></label>
+    <label class="check"><input type="checkbox" name="boat">Fishing boat</label>
+  </div>
   <p class="instr" id="sizeHelp">Instructions: Give the size. For a pop-up, give the length when open. For a van, give the type, length and height.</p>
   <label>Equipment size and details<input name="size" maxlength="80" required></label>
 
@@ -139,6 +144,7 @@
     <p>Adults age 21+: <span data-out="adults"></span> &nbsp;&nbsp; Number of children under 21: <span data-out="kids"></span></p>
     <p>Ages of all children under 21: <span data-out="ages"></span></p>
     <p>Equipment type and size: <span data-out="equipment"></span></p>
+    <p id="boatLine" hidden>We will also be bringing a fishing boat.</p>
 
     <h4>Campsite Preferences (in order)</h4>
     <ol>
@@ -203,6 +209,8 @@
     v.equipment = [el('equip').value, el('size').value.trim()].filter(Boolean).join(', ');
     Array.prototype.forEach.call(document.querySelectorAll('[data-out]'), function (s) { s.textContent = v[s.getAttribute('data-out')] || ''; });
 
+    document.getElementById('boatLine').hidden = !el('boat').checked;
+
     var box = f.querySelector('input[name=boxhaul]:checked');
     document.getElementById('boxLine').hidden = !(box && box.value === 'add');
     Array.prototype.forEach.call(f.querySelectorAll('.choice label'), function (l) { l.classList.toggle('on', l.firstChild.checked); });
@@ -214,12 +222,14 @@
     try {
       var data = {};
       names.forEach(function (k) { data[k] = el(k).value; });
+      data.boat = el('boat').checked;
       localStorage.setItem(KEY, JSON.stringify(data));
     } catch (e) {}
   }
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     names.forEach(function (k) { if (saved[k]) el(k).value = saved[k]; });
+    el('boat').checked = !!saved.boat;
   } catch (e) {}
 
   f.addEventListener('input', function (e) { e.target.classList.remove('bad'); document.getElementById('box').classList.remove('bad'); document.getElementById('msg').textContent = ''; update(); });
@@ -231,7 +241,7 @@
     update();
     var missing = [];
     Array.prototype.forEach.call(f.querySelectorAll('input, select'), function (i) {
-      if (i.type === 'radio') return;
+      if (i.type === 'radio' || i.type === 'checkbox') return;
       var need = i.required || (i.name === 'ages' && +el('kids').value > 0);
       var bad = need && !i.value.trim();
       i.classList.toggle('bad', bad);
